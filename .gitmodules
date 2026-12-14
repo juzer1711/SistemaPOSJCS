@@ -1,0 +1,6 @@
+[submodule "SistemaPOSJCS_backend"]
+	path = SistemaPOSJCS_backend
+	url = https://github.com/juzer1711/SistemaPOSJCS_backend.git
+[submodule "SistemaPOSJCS_frontend"]
+	path = SistemaPOSJCS_frontend
+	url = https://github.com/juzer1711/SistemaPOSJCS_frontend.git

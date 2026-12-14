@@ -1,0 +1,41 @@
+ # --- JAVA / SPRING BOOT ---
+target/
+build/
+*.class
+*.jar
+*.war
+*.pcap
+.gradle/
+.m2/
+
+# --- REACT / NODE ---
+node_modules/
+dist/
+build/
+.ntp/
+*.log
+
+# --- CONFIG & SECRETS ---
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.jks
+*.p12
+*.pem
+*.key
+
+# --- LOCAL DATA / BACKUPS ---
+*.dump
+*.backup
+*.sql.gz
+
+# --- IDEs & OS ---
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+# Local verification cache
+.cache/
