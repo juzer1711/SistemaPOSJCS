@@ -21,4 +21,4 @@ flowchart TD
 - **Efectivo esperado:** fondo inicial + ventas activas en efectivo + entradas − salidas. **Transferencia esperada:** ventas activas por transferencia. **Diferencia:** real − esperado, por medio. **Monto final real:** efectivo real + transferencia real.
 - El cierre forzado no inventa un conteo. El ajuste no modifica la fotografía original. Los cierres históricos sin fotografía deben distinguirse de los cierres con fotografía.
 
-[Contrato detallado de cierre](../../SistemaPOSJCS_backend/CAJA-CIERRE.md) · [Mapa del refactor](../../REFACTOR-CAJA-VENTAS.md). Los recorridos anteriores son evidencia histórica; no se repitieron en esta fase documental.
+[Contrato detallado de cierre](../../SistemaPOSJCS_backend/CAJA-CIERRE.md). Los recorridos anteriores son evidencia histórica; no se repitieron en esta fase documental.

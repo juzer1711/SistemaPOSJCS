@@ -4,6 +4,7 @@ Este directorio reúne la documentación transversal. Los README de cada aplicac
 
 | Documento | Contenido |
 | --- | --- |
+| [Matriz](matriz-linea-base.md) y [planificación](informe-director.md) | Evidencia y propuestas; las propuestas no autorizan implementación. |
 | [Arquitectura](arquitectura.md) | Componentes, límites y punto de partida Git |
 | [MER](datos/mer.md) y [diccionario](datos/diccionario.md) | Modelo inicial y contraste con PostgreSQL |
 | [Caja, venta y cierre](flujos/caja-venta-cierre.md) | Recorrido operativo, errores y ajustes |

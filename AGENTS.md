@@ -27,4 +27,4 @@ Para código frontend: npm.cmd run build. Para código backend: Maven Wrapper y 
 
 Usar commits por objetivo con Conventional Commits cuando se solicite registrar trabajo. No inventar un historial por fases que no pueda reconstruirse. No hacer commits, push, publicar PR o migrar archivos por una instrucción documental.
 
-Las aplicaciones residen en repositorios hijos con directorios Git dentro del padre. Preservar esos metadatos y el origen V2; consultar [MIGRACION.md](MIGRACION.md) para el estado de la separación. No crear commits ni publicar sin solicitud.
+Las aplicaciones residen en repositorios hijos con directorios Git dentro del padre. Preservar esos metadatos y el origen V2; consultar [README.md](README.md) para la estructura y los submódulos. No crear commits ni publicar sin solicitud.

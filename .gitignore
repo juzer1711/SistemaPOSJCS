@@ -39,3 +39,4 @@ build/
 Thumbs.db
 # Local verification cache
 .cache/
+.playwright-mcp/

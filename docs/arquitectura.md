@@ -13,8 +13,8 @@ El frontend React/Vite consume la API HTTP de Spring Boot. El backend aplica las
 
 Cada dominio mantiene sus reglas y contratos. Se reutilizan componentes y hooks de CRUD donde comparten comportamiento real; el POS compone servicios de varios dominios.
 
-## Punto de partida de esta documentación
+## Repositorios y evidencia
 
-Los HEAD locales observados fueron `474a4c4` en backend y `43c79f3` en frontend. La ficha de Clientes incluye cambios locales posteriores a esos HEAD. El padre no tenía un commit inicial al levantar esta base. No se consultaron remotos ni se asumieron reglas de protección de `main`. Ver [separación de repositorios](../MIGRACION.md).
+El [README raíz](../README.md) describe los submódulos. La [matriz](matriz-linea-base.md) documenta las revisiones observadas y los resultados, incluidos cambios locales posteriores a la línea base publicada.
 
 Al publicar, los commits de los hijos deben estar disponibles en sus remotos antes de publicar un commit padre que los referencie. Verificar los gitlinks y que un clon con submódulos pueda resolverlos; no asumir que un push del padre publica el contenido de los hijos.

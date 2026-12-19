@@ -2,7 +2,7 @@
 
 Sistema de punto de venta con backend Java 21 / Spring Boot 4.1.2, PostgreSQL 17 y frontend React 19 / Vite. La versión de cada dependencia se determina en los manifiestos del proyecto, no en esta descripción.
 
-La refactorización es incremental y guiada por el usuario. Las aplicaciones están separadas en dos repositorios hijos dentro del repositorio padre. Consulta [MIGRACION.md](MIGRACION.md) para integridad, configuración local y estado de Git.
+La refactorización es incremental y guiada por el usuario. Las aplicaciones están separadas en dos repositorios hijos dentro del repositorio padre.
 
 ## Empezar
 
@@ -32,7 +32,7 @@ npm.cmd run dev
 
 El backend escucha en http://localhost:8080 y Vite solicita el puerto 3000. Comprueba el puerto efectivo si está ocupado y alinea CORS. La URL API del frontend incluye el prefijo /api. Las plantillas de entorno están en cada aplicación; no sobrescribas archivos locales existentes.
 
-## Estado al 24 de noviembre de 2026
+## Estado actual de los módulos
 
 | Área | Estado comprobado en código |
 | --- | --- |
@@ -44,14 +44,11 @@ El backend escucha en http://localhost:8080 y Vite solicita el puerto 3000. Comp
 | Usuarios | CRUD refactorizado con base compartida, filtros/orden/paginación del servidor, contraseña opcional al editar, documento inmutable, confirmación de estado y exportaciones. |
 | Productos | Backend y frontend por dominio con códigos alternativos, catálogo tributario, filtros, permisos, estado, mínimo y exportaciones. El POS usa su selector de venta. La aplicación tributaria en Ventas queda pendiente. |
 | Categorías | Backend y frontend por dominio para crear, consultar, buscar y renombrar. Usa permisos PRODUCTOS y permite gestionar categorías desde un borrador de Producto. |
-| Caja, Ventas y POS | Caja y Ventas residen en sus dominios backend. El frontend separa administración de Caja, administración de Ventas y POS. El [mapa de traslado](REFACTOR-CAJA-VENTAS.md) identifica sus consumidores y puntos de compatibilidad. |
-| Resto | Inventario, reportes, auditoría y dashboard cajero conservan implementaciones pendientes de refactorizar. Clientes ya tiene migración backend y contrato de consumidor final; la integración frontend queda pendiente. |
+| Caja, Ventas y POS | Caja y Ventas residen en sus dominios backend. El frontend separa administración de Caja, administración de Ventas y POS. Consulta el [flujo y contrato de cierre](docs/flujos/caja-venta-cierre.md). |
+| Clientes | Backend y frontend integrados: identificación inmutable, contacto editable, selector POS y consumidor final. Las escrituras y su auditoría comparten transacción. |
+| Resto | Inventario, reportes, auditoría y dashboard cajero conservan implementaciones pendientes de refactorizar.  |
 
-La protección fina frontend se aplica a MODULOS, REGLAS, USUARIOS, PRODUCTOS (incluidas Categorías) y al formulario EMPRESA. El backend aplica autorización dinámica a esos dominios y a escrituras de empresa; GET /api/empresa sigue siendo público para personalización. El resto requiere autenticación pero no debe considerarse completamente adaptado a las reglas.
-
-El refactor de empresa verificó 40 pruebas backend unitarias/HTTP simuladas, cinco pruebas frontend de validación/payload y build frontend. El navegador utilizó una API simulada para consulta, guardado, logo, permisos, errores, registro inicial y responsive. No acredita un flujo integral con JWT, PostgreSQL y Cloudinary reales ni una prueba real de concurrencia SQL.
-
-La última verificación de la fase de usuarios (3 de noviembre) registró 57 pruebas backend sin fallos, incluida una prueba PostgreSQL real con 520 usuarios sintéticos en un esquema aislado, build frontend y comprobación de whitespace. Las pruebas de interfaz utilizaron una API simulada. Esto no acredita un flujo integral con JWT, permisos y servicios reales; repetir las verificaciones pertinentes tras cambios de código.
+Los permisos se asignan por usuario, módulo y acción. La cobertura depende de cada ruta; consulta la [matriz de línea base](docs/matriz-linea-base.md) para distinguir pruebas unitarias, navegador y PostgreSQL descartable. La clasificación tributaria del catálogo no acredita facturación electrónica ni el cierre funcional de Ventas.
 
 ## Organización del repositorio
 
@@ -69,6 +66,4 @@ Referencias: [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.
 
 ## Separación de repositorios
 
-Los repositorios hijos conservan sus metadatos Git y remotos originales. El origen V2 permanece intacto como respaldo del worktree. Ambos hijos tienen historial y el padre aún no tiene commits ni gitlinks registrados. No borrar el Git padre, del que dependen sus directorios Git.
-
-Consulta [MIGRACION.md](MIGRACION.md) antes de configurar el entorno o publicar los repositorios.
+El padre registra backend y frontend como submódulos. Para una copia nueva, usa `git clone --recurse-submodules`; en un clon existente, `git submodule update --init --recursive`. Conserva los metadatos Git de ambos hijos y publica sus commits antes de actualizar los punteros del padre. Para entorno local, usa las plantillas de cada aplicación; no copies secretos al repositorio. Si reutilizas PostgreSQL local, confirma el proyecto Compose y el volumen antes de iniciarlo. No uses `down -v` para limpiar archivos del repositorio.

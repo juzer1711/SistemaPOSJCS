@@ -16,6 +16,4 @@ Fuentes: [backend de Clientes](../../SistemaPOSJCS_backend/src/main/java/com/sis
 
 ## Verificación
 
-- **Histórica:** compilación backend, prueba del contrato de consumidor final, migración local y build/pruebas frontend. No equivale a validación integral autenticada.
-- **Pendiente:** recorrer alta y edición en navegador, documento duplicado, NIT inválido, activación/desactivación, selector con y sin permiso, ventas identificadas y a consumidor final, y ticket. Registrar entorno y resultado.
-- **Propuesto:** agrupar NIT y DV en Identificación, en ese orden; dejar correo, teléfono y dirección en Contacto. Revisar que el error de DV se muestre junto al campo.
+La [matriz de línea base](../matriz-linea-base.md) recoge las pruebas HTTP/PostgreSQL de altas, búsqueda, exportaciones, estado, comprador y rollback, además del formulario autenticado en navegador. En empresa, Identificación muestra NIT antes del DV; los cuatro campos de identificación están bloqueados al editar. La tabla muestra cliente, documento, estado y acciones. «Ver detalle» presenta identificación, nombre o razón social y contacto en modo de solo lectura con CLIENTES.CONSULTA. La política de capitalización y la validación de la instalación de destino siguen pendientes.
